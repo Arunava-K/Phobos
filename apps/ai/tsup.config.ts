@@ -1,0 +1,31 @@
+import { defineConfig } from "tsup";
+
+export default defineConfig({
+  entry: ["src/index.ts"],
+  format: ["esm"],
+  target: "node24",
+  outDir: "dist",
+  clean: true,
+  sourcemap: true,
+  noExternal: [/^@phobos\//],
+  external: [
+    /^bullmq/,
+    /^ioredis/,
+    /^drizzle-orm/,
+    /^postgres/,
+    /^hono/,
+    /^@hono/,
+    /^better-auth/,
+    /^nodemailer/,
+    /^archiver/,
+    /^pino/,
+    /^zod/,
+    /^@aws-sdk/,
+    /^sharp/,
+    /^exifr/,
+    /^thumbhash/,
+    /^file-type/,
+    /^@huggingface/,
+    /^dotenv/,
+  ],
+});

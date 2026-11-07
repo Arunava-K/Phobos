@@ -1,0 +1,14 @@
+[
+  {"file":"forest-trail.jpg","title":"Sentier en forêt","location":"Forêt de Majimbini","tags":["forêt","randonnée","nature"],"folder":"Forêts & sentiers","url":"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=82"},
+  {"file":"mountain-view.jpg","title":"Vue sur les montagnes","location":"Mont Choungui","tags":["montagne","randonnée","nature"],"folder":"Points de vue","url":"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1400&q=82"},
+  {"file":"beach.jpg","title":"Plage de N'Gouja","location":"N'Gouja","tags":["plage","lagon","nature"],"folder":"Lagons & plages","url":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=82"},
+  {"file":"ocean.jpg","title":"Océan Indien","location":"Canal du Mozambique","tags":["océan","nature"],"folder":"Lagons & plages","url":"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1400&q=82"},
+  {"file":"waterfall.jpg","title":"Cascade en sous-bois","location":"Cascade de Soulou","tags":["cascade","forêt","nature"],"folder":"Cascades","url":"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1400&q=82"},
+  {"file":"lagoon.jpg","title":"Lagon turquoise","location":"Lagon de Mayotte","tags":["lagon","plage","nature"],"folder":"Lagons & plages","url":"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1400&q=82"},
+  {"file":"hiking.jpg","title":"Randonnée sur la crête","location":"Mont Bénara","tags":["randonnée","montagne","nature"],"folder":"Forêts & sentiers","url":"https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=82"},
+  {"file":"boat.jpg","title":"Pirogue sur le lagon","location":"Lagon de Mayotte","tags":["bateau","lagon"],"folder":"Lagons & plages","url":"https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1400&q=82"},
+  {"file":"bird.jpg","title":"Oiseau marin","location":"Îlot Mtsamboro","tags":["oiseau","faune"],"folder":"Faune & flore marine","url":"https://images.unsplash.com/photo-1444464666168-49d633b86797?w=1400&q=82"},
+  {"file":"market.jpg","title":"Marché de Mamoudzou","location":"Mamoudzou","tags":["marché","culture"],"folder":"Culture & patrimoine","url":"https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1400&q=82"},
+  {"file":"heritage.jpg","title":"Patrimoine colonial","location":"Dzaoudzi","tags":["patrimoine","architecture"],"folder":"Culture & patrimoine","url":"https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=1400&q=82"},
+  {"file":"food.jpg","title":"Cuisine locale","location":"Mamoudzou","tags":["cuisine","culture"],"folder":"Culture & patrimoine","url":"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=82"}
+]

@@ -1,0 +1,48 @@
+{
+  "name": "@phobos/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./app": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1164.0",
+    "@aws-sdk/s3-request-presigner": "^3.1164.0",
+    "@hono/node-server": "^2.1.6",
+    "@hono/zod-openapi": "^1.6.3",
+    "@phobos/auth": "workspace:*",
+    "@phobos/config": "workspace:*",
+    "@phobos/core": "workspace:*",
+    "@phobos/db": "workspace:*",
+    "@phobos/jobs": "workspace:*",
+    "@phobos/services": "workspace:*",
+    "@phobos/storage": "workspace:*",
+    "archiver": "^8.0.0",
+    "better-auth": "catalog:",
+    "bullmq": "^6.7.1",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "ioredis": "^6.0.0",
+    "nodemailer": "^10.3.1",
+    "pino": "^10.0.0",
+    "pino-pretty": "^13.0.0",
+    "postgres": "^3.4.9",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "catalog:",
+    "vitest": "^4.0.0"
+  }
+}

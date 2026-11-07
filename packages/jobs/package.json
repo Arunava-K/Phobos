@@ -1,0 +1,21 @@
+{
+  "name": "@phobos/jobs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@phobos/config": "workspace:*",
+    "@phobos/core": "workspace:*",
+    "bullmq": "^6.7.1",
+    "ioredis": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

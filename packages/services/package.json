@@ -1,0 +1,28 @@
+{
+  "name": "@phobos/services",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@phobos/config": "workspace:*",
+    "@phobos/core": "workspace:*",
+    "@phobos/db": "workspace:*",
+    "@phobos/email": "workspace:*",
+    "@phobos/jobs": "workspace:*",
+    "@phobos/storage": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "postgres": "3.4.9",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "^4.0.0"
+  }
+}

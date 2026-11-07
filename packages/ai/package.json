@@ -1,0 +1,23 @@
+{
+  "name": "@phobos/ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@phobos/config": "workspace:*",
+    "@phobos/core": "workspace:*",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "^4.0.0"
+  }
+}

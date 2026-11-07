@@ -1,0 +1,21 @@
+{
+  "name": "@phobos/email",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@phobos/config": "workspace:*",
+    "@phobos/i18n": "workspace:*",
+    "nodemailer": "^10.3.1"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "catalog:"
+  }
+}
