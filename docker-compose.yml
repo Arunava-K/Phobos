@@ -1,0 +1,156 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: phobos
+      POSTGRES_PASSWORD: phobos
+      POSTGRES_DB: phobos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phobos -d phobos"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: phobos
+      MINIO_ROOT_PASSWORD: phobos-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until /usr/bin/mc alias set local http://minio:9000 phobos phobos-secret; do sleep 1; done;
+      /usr/bin/mc mb --ignore-existing local/phobos;
+      exit 0;
+      "
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://phobos:phobos@postgres:5432/phobos
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIR: /app/.data/storage
+      API_INTERNAL_URL: http://api:3001
+      BETTER_AUTH_URL: http://localhost:3001
+      APP_URL: http://localhost:3000
+    volumes:
+      - storage:/app/.data/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    env_file:
+      - .env
+    environment:
+      API_INTERNAL_URL: http://api:3001
+      NEXT_PUBLIC_API_URL: /api
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://phobos:phobos@postgres:5432/phobos
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIR: /app/.data/storage
+    volumes:
+      - storage:/app/.data/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  ai:
+    profiles: ["ai"]
+    build:
+      context: .
+      dockerfile: apps/ai/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://phobos:phobos@postgres:5432/phobos
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIR: /app/.data/storage
+      AI_CACHE_DIR: /app/.data/models
+      AI_PROVIDER: local
+    volumes:
+      - storage:/app/.data/storage
+      - models:/app/.data/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - web
+      - api
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  storage:
+  models:
+  caddydata:
+  caddyconfig:
