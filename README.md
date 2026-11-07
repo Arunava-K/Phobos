@@ -10,6 +10,7 @@ Built as a self-hostable monorepo: web app, REST API, media worker, optional AI 
 - API: **http://localhost:3001**
 - API health: **http://localhost:3001/api/health**
 - OpenAPI: **http://localhost:3001/api/openapi.json**
+- Queue health: **http://localhost:3001/api/admin/queues** (signed-in admin)
 - Mailpit: **http://localhost:8025**
 
 Demo accounts (seeded):
@@ -124,6 +125,8 @@ S3_FORCE_PATH_STYLE=true
 ```
 
 Then start MinIO: `docker compose up -d minio minio-init`.
+
+With S3 configured, the browser requests a presigned PUT URL and uploads directly to the bucket, then the API verifies the object and queues processing. With local storage the same client falls back to a multipart upload through the API.
 
 ## Tests
 

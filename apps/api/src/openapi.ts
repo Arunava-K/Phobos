@@ -25,7 +25,13 @@ export const openApiSpec = {
       delete: { summary: "Move an asset to trash" },
     },
     "/v1/workspaces/{workspaceId}/uploads": {
-      post: { summary: "Upload a media file" },
+      post: { summary: "Upload a media file through the API (local storage)" },
+    },
+    "/v1/workspaces/{workspaceId}/uploads/presign": {
+      post: { summary: "Prepare a direct-to-S3 upload" },
+    },
+    "/v1/workspaces/{workspaceId}/uploads/{assetId}/complete": {
+      post: { summary: "Finalize a direct-to-S3 upload" },
     },
     "/v1/workspaces/{workspaceId}/folders": {
       get: { summary: "Folder tree" },
@@ -42,12 +48,24 @@ export const openApiSpec = {
     "/v1/workspaces/{workspaceId}/shares/{publicId}": {
       get: { summary: "Get a share page for a signed-in member" },
     },
+    "/v1/workspaces/{workspaceId}/shares/{publicId}/zip": {
+      get: { summary: "Download every asset in a share as a zip" },
+    },
     "/v1/workspaces/{workspaceId}/ai/settings": {
       get: { summary: "AI settings and taxonomy" },
       patch: { summary: "Update AI settings" },
     },
     "/v1/workspaces/{workspaceId}/ai/suggestions": {
       get: { summary: "Pending tag suggestions" },
+    },
+    "/v1/workspaces/{workspaceId}/ai/assets/{assetId}/suggestions": {
+      get: { summary: "Suggestions for one asset" },
+    },
+    "/v1/workspaces/{workspaceId}/ai/backfill": {
+      post: { summary: "Queue AI analysis for existing media" },
+    },
+    "/admin/queues": {
+      get: { summary: "Queue health and job counts (workspace admins)" },
     },
     "/v1/workspaces/{workspaceId}/members": {
       get: { summary: "Workspace members" },
